@@ -1,0 +1,16 @@
+<?php
+// backend/delete_attendance.php
+header('Content-Type: application/json');
+include 'db_connect.php';
+
+$data = json_decode(file_get_contents('php://input'), true);
+if (!$data || empty($data['id'])) {
+  echo json_encode(["success"=>false,"message"=>"Missing id"]);
+  exit;
+}
+$id = intval($data['id']);
+$stmt = $conn->prepare("DELETE FROM attendance WHERE id = ?");
+$stmt->bind_param("i",$id);
+if ($stmt->execute()) echo json_encode(["success"=>true]);
+else echo json_encode(["success"=>false,"message"=>$conn->error]);
+?>
